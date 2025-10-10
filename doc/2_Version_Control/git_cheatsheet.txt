@@ -1,4 +1,4 @@
-git commit
+***git commit***
 Description: Saves your staged changes (using git add) as a new snapshot in your local repository.
 Common arguments:
 
@@ -7,7 +7,7 @@ Common arguments:
 --amend → modifies the last commit instead of creating a new one
 Changes with arguments? Yes. Without -m, Git opens a text editor. With --amend, it edits the previous commit.
 
-git branch
+***git branch***
 Description: Used to view, create, or delete branches (parallel versions of your project).
 Common arguments:
 
@@ -20,7 +20,7 @@ No arguments → lists all branches
 -m <old-name> <new-name> → renames a branch
 Changes with arguments? Yes. No arguments = list branches, with name = create, with -d = delete, with -m = rename.
 
-git checkout
+***git checkout***
 Description: Switches between branches or restores files to a previous version.
 Common arguments:
 
@@ -31,7 +31,7 @@ Common arguments:
 -- <filename> → discards changes in that file
 Changes with arguments? Yes. It can switch branches or restore files depending on what’s passed.
 
-git pull
+***git pull***
 Description: Fetches changes from a remote repository and merges them into your current branch.
 Common arguments:
 
@@ -40,7 +40,7 @@ Common arguments:
 --rebase → rebases instead of merging
 Changes with arguments? Yes. Adding --rebase changes how updates are applied.
 
-git push
+***git push***
 Description: Uploads your local commits to a remote repository.
 Common arguments:
 
@@ -51,7 +51,7 @@ Common arguments:
 --set-upstream → link local branch to remote
 Changes with arguments? Yes. Without arguments, it pushes to the default remote/branch. With flags like --force, behavior changes.
 
-git merge
+***git merge***
 Description: Combines changes from another branch into your current branch.
 Common arguments:
 
@@ -60,7 +60,7 @@ Common arguments:
 --abort → cancels a merge in progress
 Changes with arguments? Not much — behavior is mostly the same; only the branch you merge differs.
 
-git rebase
+***git rebase***
 Description: Reapplies your commits on top of another branch for a cleaner history.
 Common arguments:
 
@@ -71,7 +71,7 @@ Common arguments:
 -i → interactive mode (edit, reorder, squash commits)
 Changes with arguments? Yes. -i opens interactive mode, allowing manual edits.
 
-git fetch
+***git fetch***
 Description: Downloads new commits and updates from a remote repository without merging them.
 Common arguments:
 
@@ -81,3 +81,55 @@ Common arguments:
 
 --all → fetch from all remotes
 Changes with arguments? Yes. Arguments determine what remote or branch is fetched, but it never merges automatically.
+
+***git add***
+Description: Stages changes in your working directory so they will be included in the next commit.
+Common arguments:
+
+<file> → stage a specific file
+
+. → stage all changes in the current directory
+
+-A → stage all changes (including deletions)
+Changes with arguments? Yes. Specifying files stages only those files; using . or -A stages everything.
+
+***git log***
+Description: Shows the commit history of the current branch.
+Common arguments:
+
+--oneline → compact, one-line-per-commit view
+
+--graph → visualize branch/merge structure
+
+<branch> → show commits for a specific branch
+Changes with arguments? Yes. Arguments can filter, shorten, or visualize the history.
+
+***git status***
+Description: Shows the current state of your working directory and staging area.
+Common arguments: None typically needed, but can use:
+
+-s or --short → shorter, compact output
+
+-b → show current branch info
+Changes with arguments? Slightly. Without arguments, it shows full info; with flags, output is formatted differently.
+
+
+Note about -u <remote> <branch> (under git push):
+
+The -u (or --set-upstream) option links your local branch to the specified remote branch.
+
+This means that after the first push with -u, you can use git push and git pull without specifying the remote and branch every time.
+
+***git diff***
+Description:
+Shows the differences between files in your working directory, staging area, and commits. Essentially, it tells you what has changed before you commit or stage.
+
+Common arguments:
+
+No arguments → shows unstaged changes in the working directory
+
+--staged or --cached → shows changes that are staged for the next commit
+
+<commit1> <commit2> → shows differences between two commits
+
+<branch> → shows differences between current branch and another branch
