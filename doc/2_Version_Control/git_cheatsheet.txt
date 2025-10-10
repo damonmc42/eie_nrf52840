@@ -1,0 +1,83 @@
+git commit
+Description: Saves your staged changes (using git add) as a new snapshot in your local repository.
+Common arguments:
+
+-m "message" → adds a commit message inline
+
+--amend → modifies the last commit instead of creating a new one
+Changes with arguments? Yes. Without -m, Git opens a text editor. With --amend, it edits the previous commit.
+
+git branch
+Description: Used to view, create, or delete branches (parallel versions of your project).
+Common arguments:
+
+No arguments → lists all branches
+
+<branch-name> → creates a new branch
+
+-d <branch-name> → deletes a branch
+
+-m <old-name> <new-name> → renames a branch
+Changes with arguments? Yes. No arguments = list branches, with name = create, with -d = delete, with -m = rename.
+
+git checkout
+Description: Switches between branches or restores files to a previous version.
+Common arguments:
+
+<branch-name> → switches to that branch
+
+<commit-hash> → checks out a specific commit (detached HEAD)
+
+-- <filename> → discards changes in that file
+Changes with arguments? Yes. It can switch branches or restore files depending on what’s passed.
+
+git pull
+Description: Fetches changes from a remote repository and merges them into your current branch.
+Common arguments:
+
+<remote> <branch> → specify where to pull from (e.g. git pull origin main)
+
+--rebase → rebases instead of merging
+Changes with arguments? Yes. Adding --rebase changes how updates are applied.
+
+git push
+Description: Uploads your local commits to a remote repository.
+Common arguments:
+
+<remote> <branch> → specify where to push (e.g. git push origin main)
+
+--force or -f → overwrite remote history
+
+--set-upstream → link local branch to remote
+Changes with arguments? Yes. Without arguments, it pushes to the default remote/branch. With flags like --force, behavior changes.
+
+git merge
+Description: Combines changes from another branch into your current branch.
+Common arguments:
+
+<branch-name> → merges that branch into the current one
+
+--abort → cancels a merge in progress
+Changes with arguments? Not much — behavior is mostly the same; only the branch you merge differs.
+
+git rebase
+Description: Reapplies your commits on top of another branch for a cleaner history.
+Common arguments:
+
+<branch-name> → rebase current branch onto that branch
+
+--continue / --abort → control ongoing rebase
+
+-i → interactive mode (edit, reorder, squash commits)
+Changes with arguments? Yes. -i opens interactive mode, allowing manual edits.
+
+git fetch
+Description: Downloads new commits and updates from a remote repository without merging them.
+Common arguments:
+
+<remote> → fetch from a specific remote (e.g. git fetch origin)
+
+<remote> <branch> → fetch only a specific branch
+
+--all → fetch from all remotes
+Changes with arguments? Yes. Arguments determine what remote or branch is fetched, but it never merges automatically.
